@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SkyCast</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="light">
+  <header class="header">
+    <div class="title">SkyCast</div>
+    <div class="seg">
+      <button id="themeBtn" class="seg-btn left">Light</button>
+      <button id="unitBtn" class="seg-btn right">°C</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Search -->
+    <section class="card card-search">
+      <h2>Search a city</h2>
+      <form id="searchForm" class="search">
+        <input id="cityInput" type="text" placeholder="e.g. Tirana" required minlength="2"/>
+        <button class="find-btn" type="submit">Find</button>
+      </form>
+      <div id="msg" class="offline-hint">(offline demo)</div>
+    </section>
+
+    <!-- City -->
+    <section class="card card-city">
+      <div class="city-two-col">
+        <div class="left-col">
+          <div class="row">
+            <img id="iconLeft" class="wx-icon big" src="images/sun-smile.svg" alt=""/>
+            <div class="temp-wrap">
+              <div id="currentTemp" class="temp">21°C</div>
+              <div id="feels" class="muted small">Feels like 20°C</div>
+            </div>
+          </div>
+          <div class="label">Temperature</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="right-col">
+          <div class="row">
+            <img id="iconRight" class="wx-icon big" src="images/cloud.svg" alt=""/>
+            <div>
+              <div class="label">Now</div>
+              <div id="nowText" class="now">Clear</div>
+            </div>
+          </div>
+          <div class="meta muted">
+            <div>Humidity <span id="humidity">58%</span></div>
+            <div>Wind <span id="wind">8 km/h</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Air Quality -->
+    <section class="card card-aqi">
+      <h2>Air Quality</h2>
+      <div class="aqi-grid">
+        <div class="aqi-metric">
+          <div class="aqi-label">EU AQI</div>
+          <div class="aqi-value" id="aqiIndex">—</div>
+          <div class="aqi-sub" id="aqiLabel">—</div>
+        </div>
+        <div class="aqi-metric">
+          <div class="aqi-label">PM2.5</div>
+          <div class="aqi-value" id="pm25">—</div>
+          <div class="aqi-sub">µg/m³</div>
+        </div>
+        <div class="aqi-metric">
+          <div class="aqi-label">PM10</div>
+          <div class="aqi-value" id="pm10">—</div>
+          <div class="aqi-sub">µg/m³</div>
+        </div>
+        <div class="aqi-metric">
+          <div class="aqi-label">NO₂</div>
+          <div class="aqi-value" id="no2">—</div>
+          <div class="aqi-sub">µg/m³</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Forecast -->
+    <section class="card card-forecast">
+      <h2>7-Day Forecast</h2>
+      <div id="forecast" class="forecast-grid"></div>
+    </section>
+
+    <!-- Chatbot -->
+    <section class="card card-chat">
+      <h2>Weather Chat</h2>
+      <div id="chatBox" class="chat-box">
+        <div class="bubble bot">Ask me: “What should I wear today?”, “Is it rainy?”, “How windy?”, “What’s the AQI?”</div>
+      </div>
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" placeholder="Type a weather question…" minlength="2" required />
+        <button type="submit" class="find-btn">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Tips floating tab -->
+  <aside class="tips" id="tipsTab" title="Tips">
+    <span id="tipText">Wear SPF ☀️</span>
+  </aside>
+
+  <footer class="footer">
+    <small>Data by Open-Meteo · HTML/CSS/JS only</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
