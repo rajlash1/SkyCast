@@ -19,7 +19,7 @@ const chatBox=$('chatBox'), chatForm=$('chatForm'), chatInput=$('chatInput');
 const tipText=$('tipText'); const TIPS=['Wear SPF ☀️','Carry a light jacket 💨','Stay hydrated 💧','Umbrella if rainy ☔','Sunglasses for bright days 🕶️']; let tipIdx=0;
 setInterval(()=>{ tipIdx=(tipIdx+1)%TIPS.length; tipText.textContent=TIPS[tipIdx]; }, 8000);
 
-// sample (to match screenshot style)
+// sample 
 const SAMPLE={
   current:{temperature_2m:21,apparent_temperature:20,relative_humidity_2m:58,weather_code:2,wind_speed_10m:8},
   daily:{
